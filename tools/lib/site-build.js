@@ -81,7 +81,7 @@ export class SiteBuild {
     try {
       return JSON.parse(await this.files.readText(file));
     } catch (e) {
-      throw new Error(`${file} is not valid JSON: ${e.message}`);
+      throw new Error(`${file} is not valid JSON: ${e.message}`, { cause: e });
     }
   }
 
